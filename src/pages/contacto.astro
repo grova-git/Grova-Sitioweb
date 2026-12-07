@@ -175,12 +175,24 @@ const seoSchema = {
       </div>
     </section>
   </div>
+  <!-- Script oficial de Google reCAPTCHA -->
+  <Fragment slot="head">
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  </Fragment>
 </Layout>
 
-<!-- Script oficial de Google reCAPTCHA -->
-<script src="https://www.google.com/recaptcha/api.js" async defer></script>
-
 <script>
+  // Preselección de servicio desde query param (?servicio=...)
+  const urlParams = new URLSearchParams(window.location.search);
+  const serviceParam = urlParams.get('servicio');
+  const serviceSelect = document.getElementById('service') as HTMLSelectElement | null;
+  if (serviceParam && serviceSelect) {
+    const hasOption = Array.from(serviceSelect.options).some((opt) => opt.value === serviceParam);
+    if (hasOption) {
+      serviceSelect.value = serviceParam;
+    }
+  }
+
   // Form Handling con validación de reCAPTCHA
   const contactForm = document.getElementById('contactForm') as HTMLFormElement | null;
   const formSuccess = document.getElementById('form-success');
@@ -191,16 +203,22 @@ const seoSchema = {
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
+      if (formError) formError.classList.add('hidden');
+      if (formSuccess) formSuccess.classList.add('hidden');
+
       // Verificar respuesta de reCAPTCHA si está cargado y no estamos en localhost
       const win = window as any;
       const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
       if (!isLocalhost && typeof win.grecaptcha !== 'undefined') {
-        const captchaResponse = win.grecaptcha.getResponse();
-        if (!captchaResponse) {
-          if (captchaError) captchaError.classList.remove('hidden');
-          return;
-        } else {
+        try {
+          const captchaResponse = win.grecaptcha.getResponse();
+          if (!captchaResponse) {
+            if (captchaError) captchaError.classList.remove('hidden');
+            return;
+          }
           if (captchaError) captchaError.classList.add('hidden');
+        } catch (captchaErr) {
+          console.warn('reCAPTCHA no inicializado correctamente:', captchaErr);
         }
       }
 
@@ -222,10 +240,16 @@ const seoSchema = {
           }
         });
 
+        const result = await response.json().catch(() => null);
+
         if (response.ok) {
           contactForm.reset();
           if (typeof win.grecaptcha !== 'undefined') {
-            win.grecaptcha.reset();
+            try {
+              win.grecaptcha.reset();
+            } catch {
+              // Ignorar si el widget no llegó a montarse
+            }
           }
           if (formSuccess) formSuccess.classList.remove('hidden');
           if (formError) formError.classList.add('hidden');
@@ -234,9 +258,11 @@ const seoSchema = {
             if (formSuccess) formSuccess.classList.add('hidden');
           }, 8000);
         } else {
+          console.error('Error al enviar consulta:', response.status, result);
           if (formError) formError.classList.remove('hidden');
         }
       } catch (err) {
+        console.error('Error de red al enviar consulta:', err);
         if (formError) formError.classList.remove('hidden');
       } finally {
         submitBtn.textContent = originalText;

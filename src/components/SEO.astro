@@ -6,6 +6,7 @@ interface Props {
   ogImage?: string;
   ogType?: 'website' | 'article';
   schema?: Record<string, any>;
+  noindex?: boolean;
 }
 
 const {
@@ -14,7 +15,8 @@ const {
   canonical = Astro.url.href,
   ogImage = '/img/diff-bg.png',
   ogType = 'website',
-  schema
+  schema,
+  noindex = false
 } = Astro.props;
 
 const siteUrl = 'https://grova.com.ar';
@@ -25,13 +27,14 @@ const fullOgImage = new URL(ogImage, siteUrl).href;
 <!-- Global Metadata -->
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<link rel="canonical" href={fullCanonical} />
+{!noindex && <link rel="canonical" href={fullCanonical} />}
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>
 <meta name="title" content={title} />
 <meta name="description" content={description} />
-<meta name="robots" content="index, follow" />
+<meta name="robots" content={noindex ? 'noindex, nofollow, noarchive' : 'index, follow'} />
+{noindex && <meta name="googlebot" content="noindex, nofollow, noarchive" />}
 <meta name="language" content="Spanish" />
 <meta name="author" content="Grova" />
 
