@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SilkBackground from '../components/SilkBackground.astro';
 import '../styles/ia-landing.css';
 
 const seoSchema = {
@@ -30,6 +31,17 @@ const seoSchema = {
 >
   <!-- Hero Section -->
   <section class="ia-hero">
+    <SilkBackground
+      color="#0F0F0F"
+      secondaryColor="#4F2D5E"
+      sheenColor="#F4600C"
+      sheen={0.42}
+      scale={1}
+      depth={0.5}
+      softness={0.6}
+      angle={-18}
+      speed={0.85}
+    />
     <div class="container ia-hero-container">
       <div class="ia-hero-content">
         <h1>El orquestador de IA que tu empresa necesita.</h1>

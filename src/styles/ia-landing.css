@@ -96,6 +96,7 @@ body.ia-page {
 
 /* 1. Hero Section */
 .ia-hero {
+    position: relative;
     background-color: #0F0F0F;
     color: #ffffff;
     padding: 160px 0 100px;
@@ -103,6 +104,8 @@ body.ia-page {
 }
 
 .ia-hero-container {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 4rem;

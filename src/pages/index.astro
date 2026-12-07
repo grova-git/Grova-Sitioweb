@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SilkBackground from '../components/SilkBackground.astro';
 
 const seoSchema = {
   "@context": "https://schema.org",
@@ -51,6 +52,17 @@ const seoSchema = {
 >
   <!-- 2. Hero Section -->
   <section id="inicio" class="hero hero-light">
+    <SilkBackground
+      color="#0F0F0F"
+      secondaryColor="#4F2D5E"
+      sheenColor="#F4600C"
+      sheen={0.42}
+      scale={1}
+      depth={0.5}
+      softness={0.6}
+      angle={-18}
+      speed={0.85}
+    />
     <div class="container hero-container-light">
       <div class="hero-content-light">
         <h1>Creamos sitios y <br>plataformas que <br><em class="text-primary italic">crecen con datos.</em></h1>
